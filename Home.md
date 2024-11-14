@@ -1,4 +1,52 @@
 Welcome to the Brightis-fan-translation wiki!
 
-If you are here, please refer to the ReadMe for details.  
-If you care more about the technical details, check the RAM Discoveries.md in the root of the repo. 
+If you are new here, please refer to the [ReadMe](https://github.com/Dickdebonair/Brightis-fan-translation) for the gist of what we're doing.  
+Since this is a Work-in-Progress, check the [General Discoveries.md](https://github.com/Dickdebonair/Brightis-fan-translation/blob/main/General%20Discoveries.md) in the root of the repo for the most up-to-date notes as we discover them.
+
+## General Text Discoveries
+
+- Text is (mostly) readable using a Shift-JIS table
+- Game will regularly use `8140` [ShiftJIS blank space] to indent text
+- code used to read the text for the first scene is in one overlay inside ONMOVR.BIN at `0x2E38D`
+- Some files seem to be normally compressed in `OVR.BIN` while other text are compressed using different methods.
+- Pointers are used differently across files.
+  - ONMOVR.BIN appears to use Immediate Pointers.
+
+## General Image Discoveries
+
+- Palette data appears to be stored in the `SCPS_101.05`
+- Game uses Standard TIM matches.
+- found many Magic Tag hex sequences
+  - (A magic tag "0×10000000" is basically what Identifies if it is an image or not)
+
+## Decompression Notes (& what to look out for)
+
+(Discovered by Onepiecefreak)
+
+- If the data is coincidentally set up in a way that displacements never go out of the start of the buffer, you can decompress any buffer given to it.
+- For repetition you only need 2 bytes along with a properly set up bit pattern in the flag for it.  
+So you most likely end up with either a seqeuence of raws until you hit the offset, or sliding window pairs that don't go back too much by coincidence
+- Just being able to be decompressed is never a sure-fire way to declare something compressed
+
+## Ghidra Discoveries
+
+Using Ghidra, I was able to find some comments at the top of some files & functions. They may be useful so I'll save them here.
+
+ ```
+ SYSTEM.CNF: // ram:00000000-ram:0000003c ()
+ OVR.BIN: // ram:00000000-ram:000d8fff 
+ PDADOC.BIN: //ram:00000000-ram:0019e7ff 
+ PDADOWN.BIN // ram:00000000-ram:000d8fff 
+ SCPS_101.05 [Has the main() function, mutlitple ram locations]
+   - main // ram:80010000-ram:8009e30f 
+   - cache // ram:1f800000-ram:1f8003ff 
+ SND.BIN // ram:00000000-ram:0044ffff 
+ ONMOVR.BIN // ram:00000000-ram:0001279b 
+ CHR.BIN // ram:00000000-ram:0039a7ff 
+ MAP.BIN // ram:00000000-ram:010d9fff 
+ PDADOWN.EXE [Another main() function]
+   - main // ram:80010000-ram:80037dbf 
+   - cache // ram:1f800000-ram:1f8003ff 
+ ```
+
+These functions can be found using the decompilations in the `Decrypted Files/Ghidra` folder, and browsing them in Ghidra or IDA.
