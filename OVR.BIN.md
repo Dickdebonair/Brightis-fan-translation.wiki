@@ -97,8 +97,20 @@ Left value is the size, right value is the offset. In the OVR, shift left the of
 
 #### Table entry assignments
 
+Base Adresses for overlays:
+
+- ProgOverlayBaseAddress: `0x80153eb0`
+- OverlayAddress:         `0x80158138`
+- CnstOverlayAddress      `0x8015f328`
+
 All entries are base 0.
 
-1. Slot 014 - Load/play `ED00.STR` and `OP00.STR` (video) files
-2. Slot 020 ? intro cutscene/text crawl
-   1. uncertain. but is loaded from here and keeps being loaded during the intro.
+`LoadOverlay` calls at addresses:
+
+1. `8002a670` -> Slot 000 (???)
+2. `8002cb0c` -> Slot 014
+   1. MOVIE PLAY (Calls into `FUN_80158b44`(1) [OP00.STR] later)
+3. `8002cbf4` -> Slot 014
+   1. MOVIE PLAY (Calls into `FUN_80158b44`(2) [ED00.STR] later)
+4. `800103b8` -> Slot 020 INTRO
+   1. uncertain what is used here, but is loaded from here and keeps being loaded prior to the title screen.
