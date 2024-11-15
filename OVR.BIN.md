@@ -11,7 +11,7 @@ We're currently using these methods to determine the allignment of pointers to t
 
 ##### Trailing
 
-```
+```text
 `(default RAM starting position) - (pointer value) = (Text starting location)`
 ```
 
@@ -22,7 +22,7 @@ so our line starts at an offset of 48.
 
 Since it's much trickier, and seems to be done for Dialogue heavy cutscenes/events. a snippet of code has been graciously provided by esperknight on how to determine the position.
 
-```
+```C#
         if ((PtrValue & 0x8000) >> 15 == 1)
         {
             int ActualPtrValue = (PtrValue & 0xFFFF0000) + ((PtrValue & 0xFFFF) + -0x10000);
@@ -82,7 +82,7 @@ Which makes the value at `0x0` the count for that size-offset table.
 
 We believe it could be:
 
-```
+```text
 One size-offset pair is split into two 2-byte values, little endian.
 Left value is the size, right value is the offset. In the OVR, shift left the offset by 10, shift left the size by 2
 ```
@@ -94,3 +94,10 @@ Left value is the size, right value is the offset. In the OVR, shift left the of
 - And there seems to be a hard cap for `0x3F` sectors in OVR.BIN
 
 ![OVR BIN table](https://github.com/user-attachments/assets/e8e31fa6-09e4-4188-9caf-719532a4d140)
+
+#### Table entry assignments
+
+All entries are base 0.
+
+1. Slot 020 ? intro cutscene/text crawl
+   1. uncertain. but is loaded from here and keeps being loaded during the intro.

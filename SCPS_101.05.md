@@ -1,18 +1,20 @@
-## Static Code Analysis
-We've found some functions key in determining how the game works. 
-- `FUN_80020170` in `SCPS101.05` which we've confirmed is the game's decompress function for files. 
-- The other is `FUN_8007d334` in the same file which we believe is how the game is loading images/textures.
-- We suspect `FUN_8001bad8` in `SCPS_101.05` is used to draw Japanese characters from the main text box Overlay.
-  - `FUN_8001bc9c` for English/ASCII characters (such as enemy names in the top right)
-- `sub_8001F57C` in `SCPS101.05` utilizes `DAT_800E0190` which holds an array of 6 elements, which is populated by the file handles to every BIN file.
-  - `sub_8001F57C` looks up a blob in one of those 6 BIN files, by a size-offset pair, and return a pointer to that blob.
-  - then receives the index to the BIN file it should take the blob from (which is indirectly clamped by `sub_8001E12C` due to it loading 6 files)
-  - And the `sizeOffsetPair` is size in the lower 0x1FFFF bits, shifted right by 2. And the top 0x7FFF bits are the offset into the BIN file
+# Static Code Analysis
+
+We've found some functions key in determining how the game works.
+
+- `FUN_80020170` in `SCPS101.05` which we've confirmed is the game's **decompress** function for files.
+- `FUN_8007d334` in the same file which we believe is used to **load a rectangle for an image** to be drawn in.
+  - The actual function to **load an image**, that uses this, would be `sub_8007d578`
+- We suspect `FUN_8001bad8` in `SCPS_101.05` is used to **draw Japanese characters** from the main text box Overlay.
+  - `FUN_8001bc9c` for **English/ASCII characters** (such as enemy names in the top right)
+- `sub_8001F57C` in `SCPS101.05` utilizes `DAT_800E0190` which holds an array of 6 elements, which is populated by the file to **handle/track to every BIN file**.
+  - `sub_8001F57C` **looks up a blob** in one of those 6 BIN files, by a size-offset pair, and return a pointer to that blob.
+  - then receives the **index** to the BIN file it should take the blob from (which is indirectly clamped by `sub_8001E12C` due to it loading 6 files)
+  - And the `sizeOffsetPair` is size in the lower `0x1FFFF` bits, shifted right by 2. And the top `0x7FFF` bits are the offset into the BIN file.
   - it can be assumed that there ISN'T necessarily a global lookup table to all the blobs in the BIN files, but the game might just hardcode the offset and sizes where it needs it.
-    - Need to find all the references to `sub_8001F57C`, collect the size offset pairs, and later patch them, if any of the blobs changed in size or offset.  
-Maybe by a script or something
+    - [ ] Need to find all the references to `sub_8001F57C`, collect the size offset pairs, and later patch them, if any of the blobs changed in size or offset. Maybe by a script or something.
 - `sub_8001E208` is used to load the blobs from `OVR.BIN`
   - Used this to confirm that the table in `OVR.BIN` encapsulates the whole file.
   - there seems to be a hard cap for 0x3F sectors in `OVR.BIN`
-- `sub_8001e504` loads textures with magic identifier `TEX` from either `CHR.BIN` or `MAP.BIN`. 
+- `sub_8001e504` loads textures with magic identifier `TEX` from either `CHR.BIN` or `MAP.BIN`.
   - these textures type may only be in those two BIN files.

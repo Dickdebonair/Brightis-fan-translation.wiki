@@ -11,6 +11,12 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
 - Some files seem to be normally compressed in `OVR.BIN` while other text are compressed using different methods.
 - Pointers are used differently across files.
   - ONMOVR.BIN appears to use Immediate Pointers.
+- The locations at which the overlays are put in RAM are static. If one overlay is too big, it would interfere with another overlay.
+
+Addtional readings on how Overlays on PSX work [similarly to Brightis]
+
+- [Working code example](https://github.com/JaberwockySeamonstah/PSXOverlayExample)
+- [proper write up going into detail](https://www.beneaththewaves.net/Software/TDR_Practice_Using_OVERLAYS.html#WalkthroughOVERLAYSOverlays)
 
 ## General Image Discoveries
 
@@ -27,12 +33,14 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
 - For repetition you only need 2 bytes along with a properly set up bit pattern in the flag for it.  
 So you most likely end up with either a seqeuence of raws until you hit the offset, or sliding window pairs that don't go back too much by coincidence
 - Just being able to be decompressed is never a sure-fire way to declare something compressed
+- Most .BINs use a "table of contents" at the start to track where data is located across blobs/sectors. These need to be updated as changes are made to the files.
+  - Within entry/slot, specific items can be listed to load into memory. They are limited, so any additions will require patching.
 
 ## Ghidra Discoveries
 
 Using Ghidra, I was able to find some comments at the top of some files & functions. They may be useful so I'll save them here.
 
- ```
+ ```text
  SYSTEM.CNF: // ram:00000000-ram:0000003c ()
  OVR.BIN: // ram:00000000-ram:000d8fff 
  PDADOC.BIN: //ram:00000000-ram:0019e7ff 
