@@ -99,5 +99,6 @@ Left value is the size, right value is the offset. In the OVR, shift left the of
 
 All entries are base 0.
 
-1. Slot 020 ? intro cutscene/text crawl
+1. Slot 014 - Load/play `ED00.STR` and `OP00.STR` (video) files
+2. Slot 020 ? intro cutscene/text crawl
    1. uncertain. but is loaded from here and keeps being loaded during the intro.

@@ -1,4 +1,4 @@
-Welcome to the Brightis-fan-translation wiki!
+# Welcome to the Brightis Translation Wiki
 
 If you are new here, please refer to the [ReadMe](https://github.com/Dickdebonair/Brightis-fan-translation) for the gist of what we're doing.  
 Since this is a Work-in-Progress, check the [General Discoveries.md](https://github.com/Dickdebonair/Brightis-fan-translation/blob/main/General%20Discoveries.md) in the root of the repo for the most up-to-date notes as we discover them.
