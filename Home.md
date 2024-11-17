@@ -13,7 +13,20 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
   - ONMOVR.BIN appears to use Immediate Pointers.
 - The locations at which the overlays are put in RAM are static. If one overlay is too big, it would interfere with another overlay.
 
-Addtional readings on how Overlays on PSX work [similarly to Brightis]
+### Font manipulation
+
+Need to lock down where this is controlled in code:
+
+- `8001c0c0` - Set Character Width
+- `8001c0c4` - Set Character Height (from top)
+- `8001c0c8` - Set Character Height (from bottom)
+- `8001c0d0` - Set Font total height (will squish character)
+- `8001c09d` / `8001c070` / `8001c060` - Set Character boldness
+- `8001c09c` - Set Character Aliasing
+- `8001c06c`  / `8001c05c` - Set Character Transparency
+- `8001c0b8` - Character kerning
+
+#### Addtional readings on how Overlays on PSX work [similarly to Brightis]
 
 - [Working code example](https://github.com/JaberwockySeamonstah/PSXOverlayExample)
 - [proper write up going into detail](https://www.beneaththewaves.net/Software/TDR_Practice_Using_OVERLAYS.html#WalkthroughOVERLAYSOverlays)
