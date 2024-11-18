@@ -1,4 +1,4 @@
-## Overlays
+# Overlays
 
 There are three(3) main overlay files used at any given time in game.  
 We'll call them: `LoadOverlay`, `LoadCnstOverlay`, & `LoadProgOverlay`.
@@ -14,7 +14,7 @@ It should be mentioned that findings so far are explicitly calls to load overlay
 Overlays can load other overlays, given they don't interefere.  
 Overlay-to-overlay loads have not been researched yet.
 
-#### Determining the Table - ONMOVR.BIN
+## Determining the Table - ONMOVR.BIN
 
 We believe it could be:
 
@@ -28,7 +28,7 @@ We believe it could be:
 
 ![ONMOVR BIN table](https://github.com/user-attachments/assets/2f07a2bc-dbae-4eb4-8822-3e7cc2b21021)
 
-#### Table entry assignments
+### Table entry assignments
 
 Base Adresses for overlays:
 

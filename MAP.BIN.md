@@ -1,4 +1,4 @@
-### MAP.BIN Specifics
+# MAP.BIN Specifics
 
 - While it does not have a Table of Contents, its blobs/sectors are just compressed and aligned to `0x800`
 - They seem to be a form of data tree

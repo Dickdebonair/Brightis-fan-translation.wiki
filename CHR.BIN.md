@@ -7,7 +7,7 @@
 - The value of the offset is the address stored.
   - If you ever have to edit those files (I think they are mostly textures) you would have to edit the overlay (i.e. slot `020`) at those addresses.
 
-#### Determining the Table - CHR.BIN
+## Determining the Table - CHR.BIN
 
 We believe it could be:
 
@@ -22,7 +22,7 @@ We believe it could be:
 
 ![CHR BIN table](https://github.com/user-attachments/assets/7febfb9f-197e-49a0-b4f9-0b27d87fdfee)
 
-#### Table entry assignments
+### Table entry assignments
 
 All entries are base 0.
 

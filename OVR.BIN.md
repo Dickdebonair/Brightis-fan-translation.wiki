@@ -113,4 +113,4 @@ All entries are base 0.
 3. `8002cbf4` -> Slot 014
    1. MOVIE PLAY (Calls into `FUN_80158b44`(2) [ED00.STR] later)
 4. `800103b8` -> Slot 020 INTRO
-   1. uncertain what is used here, but is loaded from here and keeps being loaded prior to the title screen.
+   1. Startup sequence [company logos, intro text crawl]
