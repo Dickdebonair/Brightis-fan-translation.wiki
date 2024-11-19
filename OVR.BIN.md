@@ -80,6 +80,8 @@ Which makes the value at `0x0` the count for that size-offset table.
 
 Also, it worth noting that after decompressing `OVR.BIN`, code/text related to the debug menu has been found in `019`. It may be useful in controlling text, testing, and more.
 
+![image](https://github.com/user-attachments/assets/b2429c0d-7ad1-4d88-bc8f-7ed8b3c6b96f)
+
 #### Determining the Table - OVR.BIN
 
 We believe it could be:
