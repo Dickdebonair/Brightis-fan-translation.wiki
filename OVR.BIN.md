@@ -78,6 +78,8 @@ Which makes the value at `0x0` the count for that size-offset table.
 - It also seems like the shift logic is different per file, but if you just shift them correctly you WILL be at the start of data.
 - We cannot say that table is ALWAYS part of the .BIN file itself, or if this is just part of one of the many parts in that file.
 
+Also, it worth noting that after decompressing `OVR.BIN`, code/text related to the debug menu has been found in `019`. It may be useful in controlling text, testing, and more.
+
 #### Determining the Table - OVR.BIN
 
 We believe it could be:
