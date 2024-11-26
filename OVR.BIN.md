@@ -82,6 +82,13 @@ Also, it worth noting that after decompressing `OVR.BIN`, code/text related to t
 
 ![image](https://github.com/user-attachments/assets/b2429c0d-7ad1-4d88-bc8f-7ed8b3c6b96f)
 
+### Specific Functions
+
+- it seems `FUN_OVR_020__80158ec0` is the method to look up a character to its glyph, at least in the intro overlay
+- The surrounding method, `FUN_OVR_020__80159014`, loads the lines for the intro sequence, then assumes SJIS (so only ever advances pointers by 2), and looks up the glyphs to render.
+  - This explains why ASCII characters can't be easily substituted. As it doesn't have any logic to lookup characters of just 1 byte.
+  - When changing the decoding length of one byte, additional issues arise as the function will check for a `NULL` byte.
+
 #### Determining the Table - OVR.BIN
 
 We believe it could be:

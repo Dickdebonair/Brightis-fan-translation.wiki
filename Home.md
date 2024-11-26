@@ -6,12 +6,15 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
 ## General Text Discoveries
 
 - Text is (mostly) readable using a Shift-JIS table
+- Most in-game text is displayed using a BIOS standard font (due to the regular calls to the `Krom2RawAdd` PSX library function.)
 - Game will regularly use `8140` [ShiftJIS blank space] to indent text
 - code used to read the text for the first scene is in one overlay inside ONMOVR.BIN at `0x2E38D`
 - Some files seem to be normally compressed in `OVR.BIN` while other text are compressed using different methods.
 - Pointers are used differently across files.
   - ONMOVR.BIN appears to use Immediate Pointers.
 - The locations at which the overlays are put in RAM are static. If one overlay is too big, it would interfere with another overlay.
+
+Currently we're looking for methods that will support ASCII characters, but there are numerous functions that have checks specifically to set text to SJIS, full-width characters.
 
 ### Font manipulation
 
@@ -36,7 +39,7 @@ Need to lock down where this is controlled in code:
 - Palette data appears to be stored in the `SCPS_101.05`
 - Game uses Standard TIM matches.
 - found many Magic Tag hex sequences
-  - (A magic tag "0×10000000" is basically what Identifies if it is an image or not)
+  - (A magic tag "`0×10000000`" is basically what Identifies if it is an image or not)
 
 ## Decompression Notes (& what to look out for)
 
