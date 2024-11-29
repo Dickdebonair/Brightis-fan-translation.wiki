@@ -18,3 +18,47 @@ We've found some functions key in determining how the game works.
   - there seems to be a hard cap for 0x3F sectors in `OVR.BIN`
 - `sub_8001e504` loads textures with magic identifier `TEX` from either `CHR.BIN` or `MAP.BIN`.
   - these textures type may only be in those two BIN files.
+
+## Quick Function Key
+
+- `FUN_80020170` = decompress
+- `FUN_8007d2cc` = DrawSync
+- `FUN_8007d234` = SetDispMask
+- `FUN_8007cf50` = ResetGraph
+- `FUN_8007d0c4` = SetGraphDebug
+- `FUN_8007d334` = StoreImage
+- `FUN_8007d7b8` = ClearOTagR
+- `FUN_8007d1d4` = DrawSyncCallback
+- `FUN_8001f74c` = SystemError
+- `FUN_800872a4` = GetVideoMode
+- `FUN_800976f0` = SpuVoiceAttr
+- `FUN_8009b830` = SpuVolume
+- `FUN_80099480` = SpuInitHot
+- `FUN_8007ba20` = SetGeomOffset
+- `FUN_8007ba40` = SetGeomScreen
+- `FUN_8009d0c0` = SsSetStereo
+
+Keep an eye on:
+
+- `FUN_8001bc9c` - Main ASCII Controller(?)
+- `FUN_8001bad8` - SJIS Controller(?)
+- `FUN_8001fb94` - Related to "Ovr Prog" (Prgressive Overlay)
+- `FUN_8001fd8c` - Related to "CnstOvr" (Constant Overlay)
+- `FUN_8002a4b8` - Mentions of "DEMO PLAY" "DEMO REC" etc.
+
+### Triggering DEBUG MODE
+
+- `DAT_800aebea` has to be `0x800` (or any value that has that bit set at least) (Part of Controler input?)
+- `DAT_800aec04` set to `0x20` (or any value that has this bit set)
+- `0x801ffffc`(in RAM) must be set to "DeV" or "PrV"
+
+The game has verious checks to see if it's in Debug. We've noticed there are various values it can be set to. All of these Debug modes seem to assume that "no CD (is) inserted."
+
+- `1`: Best for testing and activating the debug mode (will not access Debug Menu 2)
+- `2`: Same as above with access to Debug Menu 2 options
+- `4`: Testing mode(?)
+  - This runs into issues when loading the BIN files actually, if  mode is > `2`, it runs into not only into this trap, but also throws an error when it gets out of it.
+  - `4` is also specially checked throughout the game, which might lead to different, non-desirable behaviour.
+  - Maybe a mode to load files from an external drive or something?
+- `8`: proper debug mode. Makes frequent use of the hardware breakpoint `0x101` from which we don't know how to recover from.  
+TODO: Figure out how to get this working outside of Code Patching.

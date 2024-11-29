@@ -78,7 +78,8 @@ Which makes the value at `0x0` the count for that size-offset table.
 - It also seems like the shift logic is different per file, but if you just shift them correctly you WILL be at the start of data.
 - We cannot say that table is ALWAYS part of the .BIN file itself, or if this is just part of one of the many parts in that file.
 
-Also, it worth noting that after decompressing `OVR.BIN`, code/text related to the debug menu has been found in `019`. It may be useful in controlling text, testing, and more.
+Also, it worth noting that after decompressing `OVR.BIN`, code/text related to the debug menu has been found in `019`. It may be useful in controlling text, testing, and more.  
+We've since been able to access the menu in game by patching certain address, but it's suspected there is a way to trigger it using a development BIOS.
 
 ![image](https://github.com/user-attachments/assets/b2429c0d-7ad1-4d88-bc8f-7ed8b3c6b96f)
 
@@ -120,8 +121,10 @@ All entries are base 0.
 
 1. `8002a670` -> Slot 000 (???)
 2. `8002cb0c` -> Slot 014
-   1. MOVIE PLAY (Calls into `FUN_80158b44`(1) [OP00.STR] later)
+   1. MOVIE PLAY (Calls into `FUN_80158b44`(1) [`OP00.STR`] later)
 3. `8002cbf4` -> Slot 014
-   1. MOVIE PLAY (Calls into `FUN_80158b44`(2) [ED00.STR] later)
-4. `800103b8` -> Slot 020 INTRO
+   1. MOVIE PLAY (Calls into `FUN_80158b44`(2) [`ED00.STR`] later)
+4. `TBD` -> Slot 015 (Name Entry)
+5. `TBD` -> Slot 019 (Debug)
+6. `800103b8` -> Slot 020 (INTRO)
    1. Startup sequence [company logos, intro text crawl]

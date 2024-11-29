@@ -13,6 +13,8 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
 - Pointers are used differently across files.
   - ONMOVR.BIN appears to use Immediate Pointers.
 - The locations at which the overlays are put in RAM are static. If one overlay is too big, it would interfere with another overlay.
+- Any ASCII code displayed in game is converted to SJIS Full Width
+- Every character displayed is 4px wide, and clips into the character itself when reduced.
 
 Currently we're looking for methods that will support ASCII characters, but there are numerous functions that have checks specifically to set text to SJIS, full-width characters.
 
@@ -20,7 +22,7 @@ Currently we're looking for methods that will support ASCII characters, but ther
 
 Need to lock down where this is controlled in code:
 
-- `8001c0c0` - Set Character Width
+- `8001c0c0` - Set Character Widths
 - `8001c0c4` - Set Character Height (from top)
 - `8001c0c8` - Set Character Height (from bottom)
 - `8001c0d0` - Set Font total height (will squish character)
