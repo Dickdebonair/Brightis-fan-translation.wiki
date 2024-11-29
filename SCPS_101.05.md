@@ -62,3 +62,6 @@ The game has verious checks to see if it's in Debug. We've noticed there are var
   - Maybe a mode to load files from an external drive or something?
 - `8`: proper debug mode. Makes frequent use of the hardware breakpoint `0x101` from which we don't know how to recover from.  
 TODO: Figure out how to get this working outside of Code Patching.
+
+![Debug pg1](https://github.com/user-attachments/assets/9b587dbc-422a-4749-a2a3-e4c43aac628c)
+![Debug pg2](https://github.com/user-attachments/assets/1c43ee38-a0db-4a65-9c82-3913b3402607)
