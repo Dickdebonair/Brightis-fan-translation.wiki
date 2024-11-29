@@ -120,11 +120,12 @@ All entries are base 0.
 `LoadOverlay` calls at addresses:
 
 1. `8002a670` -> Slot 000 (???)
-2. `8002cb0c` -> Slot 014
+2. [Slots 1-10 appears to be used specifically for Dungeon 1-10 (including the optional dungeons)]
+3. `8002cb0c` -> Slot 014
    1. MOVIE PLAY (Calls into `FUN_80158b44`(1) [`OP00.STR`] later)
-3. `8002cbf4` -> Slot 014
+4. `8002cbf4` -> Slot 014
    1. MOVIE PLAY (Calls into `FUN_80158b44`(2) [`ED00.STR`] later)
-4. `TBD` -> Slot 015 (Name Entry)
-5. `TBD` -> Slot 019 (Debug)
-6. `800103b8` -> Slot 020 (INTRO)
+5. `TBD` -> Slot 015 (Name Entry)
+6. `TBD` -> Slot 019 (Debug)
+7. `800103b8` -> Slot 020 (INTRO)
    1. Startup sequence [company logos, intro text crawl]
