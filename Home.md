@@ -20,6 +20,8 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
 
 Currently we're looking for methods that will support ASCII characters, but there are numerous functions that have checks specifically to set text to SJIS, full-width characters.
 
+![First text patch](https://github.com/user-attachments/assets/1deab96c-d06d-49d2-8ec1-cbad1096ace8)
+
 ### Font manipulation
 
 Need to lock down where this is controlled in code:
