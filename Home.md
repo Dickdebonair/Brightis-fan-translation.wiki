@@ -15,6 +15,8 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
 - The locations at which the overlays are put in RAM are static. If one overlay is too big, it would interfere with another overlay.
 - Any ASCII code displayed in game is converted to SJIS Full Width
 - Every character displayed is 4px wide, and clips into the character itself when reduced.
+- The game respects the `RECT` used to draw the overlay, and will not draw outside it.
+- The frame supports about 22 Full-Width SJIS characters per line, with 3 lines max.
 
 Currently we're looking for methods that will support ASCII characters, but there are numerous functions that have checks specifically to set text to SJIS, full-width characters.
 

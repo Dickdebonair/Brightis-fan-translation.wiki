@@ -9,6 +9,7 @@ There ***may*** be issues in some parts, but this is a starting point. Due to th
 
 We're currently using these methods to determine the allignment of pointers to the text:
 
+<!-- markdownlint-disable MD001 -->
 ##### Trailing
 
 ```text
