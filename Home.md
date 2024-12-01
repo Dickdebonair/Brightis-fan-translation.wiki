@@ -40,6 +40,20 @@ Need to lock down where this is controlled in code:
 - [Working code example](https://github.com/JaberwockySeamonstah/PSXOverlayExample)
 - [proper write up going into detail](https://www.beneaththewaves.net/Software/TDR_Practice_Using_OVERLAYS.html#WalkthroughOVERLAYSOverlays)
 
+#### Control Codes
+
+All control codes are 1 byte (less than `0x20`) & can be found in `002_ONMOVR` at `0x8015463c` in RAM.
+
+| Code  | Action |
+| ------------- | ------------- |
+| 4  | Stops text, req. button press, starts at the top left in new textbox |
+| 5  | Stops text, req. button press, continues same textbox  |
+| 7  | Creates linebreak  |
+| 10  | represents player name to be inserted |
+| 11  | Unknown |
+| 15  | Unknown |
+| 18, 21, 25 - 31  | Invalid codes/skipped by Overlay  |
+
 ## General Image Discoveries
 
 - Palette data appears to be stored in the `SCPS_101.05`
