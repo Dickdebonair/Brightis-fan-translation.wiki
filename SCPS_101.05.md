@@ -37,6 +37,10 @@ We've found some functions key in determining how the game works.
 - `FUN_8007ba20` = SetGeomOffset
 - `FUN_8007ba40` = SetGeomScreen
 - `FUN_8009d0c0` = SsSetStereo
+- `FUN_8001cd14` = PrintText (Brightis Specific)
+- `FUN_8001cd34` = PrintTextBuffer (Brightis Specific)
+- `FUN_8001fb94` = LoadProgOverlay (Brightis Specific)
+- `FUN_801540b4` = RenderTextBuffer (Brightis Specific)
 
 Keep an eye on:
 

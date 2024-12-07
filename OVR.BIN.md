@@ -37,7 +37,7 @@ The current WIP allignment of text to pointers can be found at the root of the r
 
 - Command codse are hex under `20`
 - Start of text blocks always begin with `BD 27`
-- New line (appears to be) `0B 0F`
+- New line (appears to be) `0B 0F` (or `11 15` if using decimal)
 - `07`: Regular line breaking without the screen stopping
 - `04`: Line break with a stop button then text on a new text box
   - Following text will appear in a new text box. [scrolling]

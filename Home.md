@@ -1,9 +1,21 @@
 # Welcome to the Brightis Translation Wiki
 
-If you are new here, please refer to the [ReadMe](https://github.com/Dickdebonair/Brightis-fan-translation) for the gist of what we're doing.  
-Since this is a Work-in-Progress, check the [General Discoveries.md](https://github.com/Dickdebonair/Brightis-fan-translation/blob/main/General%20Discoveries.md) in the root of the repo for anything not covered here.
+If you are new here, please refer to the [ReadMe](https://github.com/Dickdebonair/Brightis-fan-translation) for the gist of what we're doing.
+
+~~Since this is a Work-in-Progress, check the [General Discoveries.md](https://github.com/Dickdebonair/Brightis-fan-translation/blob/main/General%20Discoveries.md) in the root of the repo for anything not covered here.~~  
+This repo will have all the latest changes & discoveries. Please disregard the original General Discoveries file.
 
 ## General Text Discoveries
+
+ALL text that we have discovered gets loaded via an overlay.  
+There are 4 types, each with their own location in RAM where text gets loaded into.
+
+1. Base Overlay - `80158138` [The default overlay module]
+2. Prog(ressive) Overlay - `80153EB0` [Will display text, then autoadvance by scrolling until a control code instructs a stop.]
+3. Cnst Overlay - `8015F328` [Used typically in menus and static text fields that will not change.]
+4. Sub Overlay - `80156CA4` [used in conjunction with the other overlays (such as base or Cnst) to make additional, varibles show as needed.]
+
+### Other details
 
 - Text is (mostly) readable using a Shift-JIS table
 - Most in-game text is displayed using a BIOS standard font (due to the regular calls to the `Krom2RawAdd` PSX library function.)
@@ -13,7 +25,7 @@ Since this is a Work-in-Progress, check the [General Discoveries.md](https://git
 - Pointers are used differently across files.
   - ONMOVR.BIN appears to use Immediate Pointers.
 - The locations at which the overlays are put in RAM are static. If one overlay is too big, it would interfere with another overlay.
-- Any ASCII code displayed in game is converted to SJIS Full Width
+- Any ASCII code displayed in game is converted to SJIS Full Width via subroutines.
 - Every character displayed is 4px wide, and clips into the character itself when reduced.
 - The game respects the `RECT` used to draw the overlay, and will not draw outside it.
 - The frame supports about 22 Full-Width SJIS characters per line, with 3 lines max.
@@ -42,7 +54,7 @@ Need to lock down where this is controlled in code:
 
 #### Control Codes
 
-All control codes are 1 byte (less than `0x20`) & can be found in `002_ONMOVR` at `0x8015463c` in RAM.
+All control codes are 1 byte (less than `0x20`) & examples can be found wherever there is SJIS text (such as `002_ONMOVR`) at `0x8015463c` in RAM.
 
 | Code  | Action |
 | ------------- | ------------- |
@@ -50,8 +62,8 @@ All control codes are 1 byte (less than `0x20`) & can be found in `002_ONMOVR` a
 | 5  | Stops text, req. button press, continues same textbox  |
 | 7  | Creates linebreak  |
 | 10  | represents player name to be inserted |
-| 11  | Unknown |
-| 15  | Unknown |
+| 11(dec) / 0B(hex) | First half of Full line return |
+| 15(dec) / 0F(hex) | Second half of Full line return |
 | 18, 21, 25 - 31  | Invalid codes/skipped by Overlay  |
 
 ## General Image Discoveries
