@@ -15,15 +15,6 @@ There are 4 types, each with their own location in RAM where text gets loaded in
 3. Cnst Overlay - `8015F328` [Used typically in menus and static text fields that will not change.]
 4. Sub Overlay - `80156CA4` [used in conjunction with the other overlays (such as base or Cnst) to make additional, varibles show as needed.]
 
-The game has a common buffer to store something it currently has to process. Be it image data, text objects, or whatever. If it's currently needed, the game puts it at `0x801beee8`
-
-- Issue: when loading an overlay (and by extension any file that needs decompression) also uses this location.
-- i.e. if you inject an overlay in places the game initially didn't do it, we run the risk of overwriting overlay memory & the common buffer, when the game is using it.
-  - Example: When exiting the save/load menu using the newly patched draw method (which injected loading a different overlay for all the ASCII related patching necessary) the common buffer was overwritten, while the save/load menu was actively using that point to keep track of which texts to print.
-- Therefore, it's very possible that we can't patch this draw method to use ASCII.
-
-
-
 ### Other details
 
 - Text is (mostly) readable using a Shift-JIS table
@@ -38,8 +29,6 @@ The game has a common buffer to store something it currently has to process. Be 
 - Every character displayed is 4px wide, and clips into the character itself when reduced.
 - The game respects the `RECT` used to draw the overlay, and will not draw outside it.
 - The frame supports about 22 Full-Width SJIS characters per line, with 3 lines max.
-
-Currently we're looking for methods that will support ASCII characters, but there are numerous functions that have checks specifically to set text to SJIS, full-width characters.
 
 ![First text patch](https://github.com/user-attachments/assets/1deab96c-d06d-49d2-8ec1-cbad1096ace8)
 
@@ -85,6 +74,13 @@ All control codes are 1 byte (less than `0x20`) & examples can be found wherever
 - found many Magic Tag hex sequences
   - (A magic tag "`0×10000000`" is basically what Identifies if it is an image or not)
 
+We've recently managed to extract how text glyphs are used in game
+
+- The game takes the BIOS font and in-code actually modify it to have various styles
+- The BIOS font contains 16x15 glyphs, each bit just describes if a pixel should be set or not. And in one instance they make it a 16x16 glyph (bottom line is always transparent) and the colors and the drop shadow are added when interpreting the bits of the BIOS font.
+- The glyphs go through a different routine when they are used for text box text.
+- The devs create new glyphs from the BIOS font on the fly
+
 ## Decompression Notes (& what to look out for)
 
 (Discovered by Onepiecefreak)
@@ -95,6 +91,12 @@ So you most likely end up with either a seqeuence of raws until you hit the offs
 - Just being able to be decompressed is never a sure-fire way to declare something compressed
 - Most .BINs use a "table of contents" at the start to track where data is located across blobs/sectors. These need to be updated as changes are made to the files.
   - Within entry/slot, specific items can be listed to load into memory. They are limited, so any additions will require patching.
+
+- The game has a common buffer to store something it currently has to process. Be it image data, text objects, or whatever. If it's currently needed, the game puts it at `0x801beee8`
+  - Issue: when loading an overlay (and by extension any file that needs decompression) also uses this location.
+  - i.e. if you inject an overlay in places the game initially didn't do it, we run the risk of overwriting overlay memory & the common buffer, when the game is using it.
+    - Example: When exiting the save/load menu using the newly patched draw method (which injected loading a different overlay for all the ASCII related patching necessary) the common buffer was overwritten, while the save/load menu was actively using that point to keep track of which texts to print.
+  - Therefore, it's very possible that we can't patch this draw method to use ASCII.
 
 ## Ghidra Discoveries
 
