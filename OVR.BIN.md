@@ -78,6 +78,7 @@ Which makes the value at `0x0` the count for that size-offset table.
 - The size and offsets are shifted, so they can't be taken directly.
 - It also seems like the shift logic is different per file, but if you just shift them correctly you WILL be at the start of data.
 - We cannot say that table is ALWAYS part of the .BIN file itself, or if this is just part of one of the many parts in that file.
+- every overlay >= `044` is a just a table of texts.
 
 Also, it worth noting that after decompressing `OVR.BIN`, code/text related to the debug menu has been found in `019`. It may be useful in controlling text, testing, and more.  
 We've since been able to access the menu in game by patching certain address, but it's suspected there is a way to trigger it using a development BIOS.
@@ -112,21 +113,23 @@ Left value is the size, right value is the offset. In the OVR, shift left the of
 
 Base Adresses for overlays:
 
-- ProgOverlayBaseAddress: `0x80153eb0`
-- OverlayAddress:         `0x80158138`
-- CnstOverlayAddress      `0x8015f328`
+| Type  | Address |
+| ------------- | ------------- |
+| ProgOverlay | `0x80153eb0` |
+| BaseOverlay | `0x80158138` |
+| CnstOverlay | `0x8015f328` |
+| SubOverlay  | `0x80156CA4` |
 
 All entries are base 0.
 
 `LoadOverlay` calls at addresses:
 
-1. `8002a670` -> Slot 000 (???)
-2. [Slots 1-10 appears to be used specifically for Dungeon 1-10 (including the optional dungeons)]
-3. `8002cb0c` -> Slot 014
-   1. MOVIE PLAY (Calls into `FUN_80158b44`(1) [`OP00.STR`] later)
-4. `8002cbf4` -> Slot 014
-   1. MOVIE PLAY (Calls into `FUN_80158b44`(2) [`ED00.STR`] later)
-5. `TBD` -> Slot 015 (Name Entry)
-6. `TBD` -> Slot 019 (Debug)
-7. `800103b8` -> Slot 020 (INTRO)
-   1. Startup sequence [company logos, intro text crawl]
+| Slot | Description | Address |
+| ------------- | ------- | ------------- |
+| 000 | (Unknown use) | `8002a670` |
+| 001 - 010 | (Dungeons 1 - 10) | TBD |
+| 014 | ("MOVIE PLAY" for Opening Video file OP00.STR) | `8002cb0c` |
+| 014 | ("MOVIE PLAY" for Ending Video file ED00.STR) | `8002cbf4` |
+| 015 | Name Entry | TBD |
+| 019 | Debug Menu(s) | `801ffffc` |
+| 020 | Intro (Logos + Text Crawl) | `800103b8` |

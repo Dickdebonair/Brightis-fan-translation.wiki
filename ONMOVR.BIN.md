@@ -14,6 +14,13 @@ It should be mentioned that findings so far are explicitly calls to load overlay
 Overlays can load other overlays, given they don't interefere.  
 Overlay-to-overlay loads have not been researched yet.
 
+For certain scenarios, the main Overlay Drawing method can be copied into `ONMOVR_002` (since pretty much all cutscenes in the dungeons use it).
+
+- it doesn't patch the method everywhere, and since other text patching methods are already in ONMOVR_002, it fits the purpose
+- Scenarios include some menus and certain dialogs (popup text w/o the colored overlay) from the main executable, which means we'll have a mix of variable width font in ASCII, and Full Width
+
+![Translated Popup text patch](images\PopupTextPatchExample.png)
+
 ## Determining the Table - ONMOVR.BIN
 
 We believe it could be:

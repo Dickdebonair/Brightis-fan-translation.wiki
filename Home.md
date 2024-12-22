@@ -15,6 +15,15 @@ There are 4 types, each with their own location in RAM where text gets loaded in
 3. Cnst Overlay - `8015F328` [Used typically in menus and static text fields that will not change.]
 4. Sub Overlay - `80156CA4` [used in conjunction with the other overlays (such as base or Cnst) to make additional, varibles show as needed.]
 
+The game has a common buffer to store something it currently has to process. Be it image data, text objects, or whatever. If it's currently needed, the game puts it at `0x801beee8`
+
+- Issue: when loading an overlay (and by extension any file that needs decompression) also uses this location.
+- i.e. if you inject an overlay in places the game initially didn't do it, we run the risk of overwriting overlay memory & the common buffer, when the game is using it.
+  - Example: When exiting the save/load menu using the newly patched draw method (which injected loading a different overlay for all the ASCII related patching necessary) the common buffer was overwritten, while the save/load menu was actively using that point to keep track of which texts to print.
+- Therefore, it's very possible that we can't patch this draw method to use ASCII.
+
+
+
 ### Other details
 
 - Text is (mostly) readable using a Shift-JIS table
@@ -62,8 +71,11 @@ All control codes are 1 byte (less than `0x20`) & examples can be found wherever
 | 5  | Stops text, req. button press, continues same textbox  |
 | 7  | Creates linebreak  |
 | 10  | represents player name to be inserted |
-| 11(dec) / 0B(hex) | First half of Full line return |
-| 15(dec) / 0F(hex) | Second half of Full line return |
+| 11(dec) / 0B(hex) | Denotes a wait time in frames in the following bit. (typically 15) |
+| 14, 17| Enable "jumping" in text to certain lines.  14 jumps unconditionally, 17 will use the flags 16/19. Also uses labels (1/2/3). |
+| 15(dec) / 0F(hex) | Typically found as a wait time in frames |
+| 16 | Works with 14/17, acting as a jump location in the overlay |
+| 19 | Works with 14/17, setting a flag for a "jump." |
 | 18, 21, 25 - 31  | Invalid codes/skipped by Overlay  |
 
 ## General Image Discoveries
