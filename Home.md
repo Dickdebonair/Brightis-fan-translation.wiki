@@ -81,6 +81,9 @@ We've recently managed to extract how text glyphs are used in game
 - The glyphs go through a different routine when they are used for text box text.
 - The devs create new glyphs from the BIOS font on the fly
 
+![image](https://github.com/user-attachments/assets/f43a0468-c54c-4f06-9f3b-affcf51d9ada)
+
+
 ## Decompression Notes (& what to look out for)
 
 (Discovered by Onepiecefreak)
