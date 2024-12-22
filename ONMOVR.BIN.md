@@ -19,7 +19,7 @@ For certain scenarios, the main Overlay Drawing method can be copied into `ONMOV
 - it doesn't patch the method everywhere, and since other text patching methods are already in ONMOVR_002, it fits the purpose
 - Scenarios include some menus and certain dialogs (popup text w/o the colored overlay) from the main executable, which means we'll have a mix of variable width font in ASCII, and Full Width
 
-![Translated Popup text patch](images\PopupTextPatchExample.png)
+![image](https://github.com/user-attachments/assets/e3512539-c1a3-4bd3-93fa-09a3f0f9710d)
 
 ## Determining the Table - ONMOVR.BIN
 
