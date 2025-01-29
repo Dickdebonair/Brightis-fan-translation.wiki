@@ -22,17 +22,17 @@ This repo will have all the latest changes & discoveries. Please disregard the o
 ALL text that we have discovered gets loaded via an overlay.  
 There are 4 types, each with their own location in RAM where text gets loaded into.
 
-1. Base Overlay - `80158138` [The default overlay module]
-2. Prog(ressive) Overlay - `80153EB0` [Will display text, then autoadvance by scrolling until a control code instructs a stop.]
-3. Cnst Overlay - `8015F328` [Used typically in menus and static text fields that will not change.]
-4. Sub Overlay - `80156CA4` [used in conjunction with the other overlays (such as base or Cnst) to make additional, varibles show as needed.]
+| Overlay Type  | value | Description |
+| ------------- | ------------- | -------- |
+| Base Overlay | `80158138` | The default overlay, used in MOST cases onscreen |
+| Prog(ressive) Overlay | `80153EB0` | displays text, then auto-advance by scrolling until a control code instructs a stop. |
+| Cnst(Constant) Overlay | `8015F328` | Used in menus & shops that will stay static. |
+| Sub Overlay | `80156CA4` | used w/ other overlays (such as Base or Cnst) to make additions/varibles show as needed. |
 
 ### Other Text Details
 
-- Text is (mostly) readable using a Shift-JIS table
+- Text is (mostly) readable using a Shift-JIS table once decompressed.
 - Most in-game text is displayed using a BIOS standard font (due to the regular calls to the `Krom2RawAdd` PSX library function.)
-- Game will regularly use `8140` [ShiftJIS blank space] to indent text
-- code used to read the text for the first scene is in one overlay inside ONMOVR.BIN at `0x2E38D`
 - Some files seem to be normally compressed in `OVR.BIN` while other text are compressed using different methods.
 - Pointers are used differently across files.
   - ONMOVR.BIN appears to use Immediate Pointers.
