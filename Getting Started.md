@@ -9,12 +9,12 @@ We plan on documenting how we did things here in the future, and what the tools 
 
 ##### Table of Contents
 
-- [Required Tools & Setup](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Required-Tools-&-Setup)
-- [Decompressing the Text](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Decompressing-the-Text)
-- [Getting the Pointers](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Getting-the-Pointers)
-- [Patching in the Text](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Patching-in-the-Text)
-- [Patching the Game](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Patching-the-Game)
-- [Building a Reusable Patch - Ideas](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Building-a-Reusable-Patch---Ideas)
+- [Required Tools & Setup](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#required-tools--setup)
+  - [Decompressing the Text](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Decompressing-the-Text)
+  - [Getting the Pointers](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Getting-the-Pointers)
+  - [Patching in the Text](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Patching-in-the-Text)
+  - [Patching the Game](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#Patching-the-Game)
+  - [Building a Reusable Patch - Ideas](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started#building-a-resuable-patch---ideas)
 
 ### Required Tools & Setup
 
@@ -60,6 +60,8 @@ So as part of our current patching method, we currently need:
 4. The **Overlay Entry Point** - where the whole overlay file executes code from.
 
 We have a [YouTube video that covers how to get the 4th here](https://www.youtube.com/watch?v=boKdetWcJ_0), but we're trying to find better ways to get the first 3 programatically.
+
+If you have a method on getting these programatically, or have gathered them manually for the additional parts incomplete on our [Google Sheets](https://docs.google.com/spreadsheets/d/16ST1GpUGnfzQkkyA7Y5LqPaeRHxq0L23jmVaQDX_wBU/edit?usp=sharing) [the later sheets towards the right that are numbered.] Please reach out to me by email or Discord, as listed on the [README Here!](https://github.com/Dickdebonair/Brightis-fan-translation?tab=readme-ov-file#what-were-doing--the-goal)
 
 ### Patching in the text
 
