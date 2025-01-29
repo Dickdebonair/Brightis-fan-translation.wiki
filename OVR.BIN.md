@@ -6,7 +6,7 @@
   - [Controlling the Text Overlay](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#controlling-the-text-overlay)
   - [OVR.BIN Specifics](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#OVR.BIN-specifics)
   - [Specific Functions](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#specific-functions)
-    - [Determining Pointer Tables](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#determining-pointer-tables)
+    - [Determining Pointer Tables](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#determining-pointer-tables---ovrbin)
     - [Table Slot Assignments](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#table-slot-assignments)
 
 # Pointer Types and Text Offsets

@@ -1,4 +1,11 @@
-# General
+{{< /*<!-- markdownlint-disable MD001 MD022 MD041-->*/ >}}
+#### Table of Contents
+
+- [CHR.BIN Specifics](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/CHR.BIN#CHR.BIN-Specifics)
+- [Determining Pointer Tables](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/CHR.BIN#Determining-Pointer-Tables---CHR.BIN)
+- [Table Slot Assignments](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/CHR.BIN#table-slot-assignments)
+
+# CHR.BIN Specifics
 
 - Lookups
   - Offset has to be shifted to the left by 11 (or multiply by `0x800`)
@@ -7,7 +14,7 @@
 - The value of the offset is the address stored.
   - If you ever have to edit those files (I think they are mostly textures) you would have to edit the overlay (i.e. slot `020`) at those addresses.
 
-## Determining the Table - CHR.BIN
+## Determining Pointer Tables - CHR.BIN
 
 We believe it could be:
 
@@ -22,10 +29,22 @@ We believe it could be:
 
 ![CHR BIN table](https://github.com/user-attachments/assets/7febfb9f-197e-49a0-b4f9-0b27d87fdfee)
 
-### Table entry assignments
+### Table Slot Assignments
 
-All entries are base 0.
+Base Adresses for overlays:
 
-1. Slot 000 - "DEMO PLAY" Overlay
-2. Slot 002 - "DEMO PLAY" Overlay
-3. Slot 020 - Intro text crawl
+| Type  | Address |
+| ----------- | ------------ |
+| ProgOverlay | `0x80153eb0` |
+| BaseOverlay | `0x80158138` |
+| CnstOverlay | `0x8015f328` |
+| SubOverlay  | `0x80156CA4` |
+
+All entries are base 0.  
+`LoadOverlay` calls at addresses:
+
+| Type  | Address |
+| -------- | -------- |
+| Slot 000 | "DEMO PLAY" Overlay |
+| Slot 002 | "DEMO PLAY" Overlay |
+| Slot 020 | Intro text crawl |

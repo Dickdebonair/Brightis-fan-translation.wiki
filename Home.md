@@ -12,7 +12,7 @@ This repo will have all the latest changes & discoveries. Please disregard the o
   - [Other Text Details](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#other-text-details)
   - [Font Manipulation](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#font-manipulation)
   - [Addtional readings on how Overlays on PSX](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#addtional-readings-on-how-overlays-on-psx-similarly-to-brightis)
-  - [Text Control Codes](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#control-codes)
+  - [Text Control Codes](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#text-control-codes)
 - [General Image Discoveries](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#general-image-discoveries)
 - [Decompression Notes (& what to look out for)](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#general-image-discoveries)
 - [Ghidra Discoveries](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#ghidra-discoveries)

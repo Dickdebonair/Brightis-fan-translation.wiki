@@ -3,7 +3,7 @@
 
 - [What this file does](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#what-this-file-does)
 - [Overlays](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#overlays)
-- [Determining the pointer table structure](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#determining-the-pointer-table-structure)
+- [Determining the pointer table structure](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#determining-the-pointer-table-structure---onmovrbin)
 - [Overlay Addresses & Slot Assignments](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#overlay-addresses-and-slot-assignments)
 
 #### What this file does
