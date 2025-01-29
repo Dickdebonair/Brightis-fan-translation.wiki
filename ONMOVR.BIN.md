@@ -1,3 +1,20 @@
+{{< /*<!-- markdownlint-disable MD001 MD022 MD041-->*/ >}}
+#### Table of Contents
+
+- [What this file does](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#what-this-file-does)
+- [Overlays](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#overlays)
+- [Determining the pointer table structure](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#determining-the-pointer-table-structure)
+- [Overlay Addresses & Slot Assignments](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN#overlay-addresses-and-slot-assignments)
+
+#### What this file does
+From our assumptions, the file `ONMOVR.BIN` is used for anything related to the player's data stats, equipment and more.  
+This includes:
+
+- Shop items [Armor, Weapons, Items]
+- Skills/Techniques
+- Gold/XP
+- Any "Pause" menu items [Controller/Camera Settings]
+  
 # Overlays
 
 There are three(3) main overlay files used at any given time in game.  
@@ -21,7 +38,7 @@ For certain scenarios, the main Overlay Drawing method can be copied into `ONMOV
 
 ![image](https://github.com/user-attachments/assets/e3512539-c1a3-4bd3-93fa-09a3f0f9710d)
 
-## Determining the Table - ONMOVR.BIN
+## Determining the Pointer Table Structure - ONMOVR.BIN
 
 We believe it could be:
 
@@ -35,13 +52,16 @@ We believe it could be:
 
 ![ONMOVR BIN table](https://github.com/user-attachments/assets/2f07a2bc-dbae-4eb4-8822-3e7cc2b21021)
 
-### Table entry assignments
+## Overlay Addresses and Slot Assignments
 
 Base Adresses for overlays:
 
-- ProgOverlayBaseAddress: `0x80153eb0`
-- OverlayAddress:         `0x80158138`
-- CnstOverlayAddress      `0x8015f328`
+| Type  | Address |
+| ------------- | ------------- |
+| ProgOverlay | `0x80153eb0` |
+| BaseOverlay | `0x80158138` |
+| CnstOverlay | `0x8015f328` |
+| SubOverlay  | `0x80156CA4` |
 
 All entries are base `0`.
 

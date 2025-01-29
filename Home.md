@@ -1,9 +1,21 @@
 # Welcome to the Brightis Translation Wiki
 
-If you are new here, please refer to the [ReadMe](https://github.com/Dickdebonair/Brightis-fan-translation) for the gist of what we're doing.
+If you are new here, please refer to the [ReadMe](https://github.com/Dickdebonair/Brightis-fan-translation) at the root of the repo for the gist of what we're doing.  
+If you would like to help, or follow along with our process, please check the [Getting Started](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting%20Started) doc.
 
-~~Since this is a Work-in-Progress, check the [General Discoveries.md](https://github.com/Dickdebonair/Brightis-fan-translation/blob/main/General%20Discoveries.md) in the root of the repo for anything not covered here.~~  
 This repo will have all the latest changes & discoveries. Please disregard the original General Discoveries file.
+
+{{< /*<!-- markdownlint-disable MD001 MD022-->*/ >}}
+#### Table of Contents
+
+- [General Text Discoveries](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#general-text-discoveries)
+  - [Other Text Details](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#other-text-details)
+  - [Font Manipulation](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#font-manipulation)
+  - [Addtional readings on how Overlays on PSX](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#addtional-readings-on-how-overlays-on-psx-similarly-to-brightis)
+  - [Text Control Codes](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#control-codes)
+- [General Image Discoveries](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#general-image-discoveries)
+- [Decompression Notes (& what to look out for)](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#general-image-discoveries)
+- [Ghidra Discoveries](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#ghidra-discoveries)
 
 ## General Text Discoveries
 
@@ -15,7 +27,7 @@ There are 4 types, each with their own location in RAM where text gets loaded in
 3. Cnst Overlay - `8015F328` [Used typically in menus and static text fields that will not change.]
 4. Sub Overlay - `80156CA4` [used in conjunction with the other overlays (such as base or Cnst) to make additional, varibles show as needed.]
 
-### Other details
+### Other Text Details
 
 - Text is (mostly) readable using a Shift-JIS table
 - Most in-game text is displayed using a BIOS standard font (due to the regular calls to the `Krom2RawAdd` PSX library function.)
@@ -45,12 +57,12 @@ Need to lock down where this is controlled in code:
 - `8001c06c`  / `8001c05c` - Set Character Transparency
 - `8001c0b8` - Character kerning
 
-#### Addtional readings on how Overlays on PSX work [similarly to Brightis]
+### Addtional readings on how Overlays on PSX [similarly to Brightis]
 
 - [Working code example](https://github.com/JaberwockySeamonstah/PSXOverlayExample)
 - [proper write up going into detail](https://www.beneaththewaves.net/Software/TDR_Practice_Using_OVERLAYS.html#WalkthroughOVERLAYSOverlays)
 
-#### Control Codes
+### Text Control Codes
 
 All control codes are 1 byte (less than `0x20`) & examples can be found wherever there is SJIS text (such as `002_ONMOVR`) at `0x8015463c` in RAM.
 
@@ -82,7 +94,6 @@ We've recently managed to extract how text glyphs are used in game
 - The devs create new glyphs from the BIOS font on the fly
 
 ![image](https://github.com/user-attachments/assets/f43a0468-c54c-4f06-9f3b-affcf51d9ada)
-
 
 ## Decompression Notes (& what to look out for)
 

@@ -1,4 +1,15 @@
-# Pointers & Text offsets
+{{< /*<!-- markdownlint-disable MD001 MD022 MD041-->*/ >}}
+#### Table of Contents
+
+- [Pointer Types & Text Offsets](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#pointer-types-and-text-offsets)
+  - [Command Codes](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#command-codes)
+  - [Controlling the Text Overlay](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#controlling-the-text-overlay)
+  - [OVR.BIN Specifics](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#OVR.BIN-specifics)
+  - [Specific Functions](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#specific-functions)
+    - [Determining Pointer Tables](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#determining-pointer-tables)
+    - [Table Slot Assignments](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN#table-slot-assignments)
+
+# Pointer Types and Text Offsets
 
 After we've gotten a dump of `OVR.BIN`, we started working on listing the decompressed pointers.  
 Due to the decompression tool at the time [as of Oct 21st], it is split into 61 parts, by sector, with the trailing zeros removed.  
@@ -9,7 +20,6 @@ There ***may*** be issues in some parts, but this is a starting point. Due to th
 
 We're currently using these methods to determine the allignment of pointers to the text:
 
-<!-- markdownlint-disable MD001 -->
 ##### Trailing
 
 ```text
@@ -35,33 +45,13 @@ The current WIP allignment of text to pointers can be found at the root of the r
 
 ### Command Codes
 
-- Command codse are hex under `20`
-- Start of text blocks always begin with `BD 27`
-- New line (appears to be) `0B 0F` (or `11 15` if using decimal)
-- `07`: Regular line breaking without the screen stopping
-- `04`: Line break with a stop button then text on a new text box
-  - Following text will appear in a new text box. [scrolling]
-- `05`: Line break with a stop button but text continue in same text box
-- [?] `01`: Loading the text box
-- [?] `03`: Unload the text box
-- `1E` appears to be used regularly when at the end of a scene that needs to transition
-- `・・.` used to placehold the player's name
-  - hex: `81 45 81 45 FF FF`
+Refer to the [Text Control Codes](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#control-codes) section on the Home page.
 
 ### Controlling the Text Overlay
 
-Certain aspects of the characters can be changed in RAM
+Refer to the [Font Manipulation](https://github.com/Dickdebonair/Brightis-fan-translation/wiki#font-manipulation) section on the Home Page
 
-- `8001c0c0` - Set Character Width
-- `8001c0c4` - Set Character Height (from top)
-- `8001c0c8` - Set Character Height (from bottom)
-- `8001c0d0` - Set Font total height (will squish character)
-- `8001c09d` / `8001c070` / `8001c060` - Set Character boldness
-- `8001c09c` - Set Character Aliasing
-- `8001c06c`  / `8001c05c` - Set Character Transparency
-- `8001c0b8` - Character kerning
-
-### OVR.BIN Specifics
+## OVR.BIN Specifics
 
 (Discovered by Onepiecefreak)
 
@@ -87,12 +77,18 @@ We've since been able to access the menu in game by patching certain address, bu
 
 ### Specific Functions
 
-- it seems `FUN_OVR_020__80158ec0` is the method to look up a character to its glyph, at least in the intro overlay
-- The surrounding method, `FUN_OVR_020__80159014`, loads the lines for the intro sequence, then assumes SJIS (so only ever advances pointers by 2), and looks up the glyphs to render.
-  - This explains why ASCII characters can't be easily substituted. As it doesn't have any logic to lookup characters of just 1 byte.
+Functions are split by Overlay into what we'll refer to as "slots."  
+These slots will follow the naming convention of: FUN_OVR_`(SLOT #)`_`(Memory Address)`.
+
+- `FUN_OVR_020__80158ec0`
+  - the method to look up a character to its glyph, at least in the intro overlay
+- `FUN_OVR_020__80159014`
+  - surrounds `FUN_OVR_020__80158ec0`
+  - loads the lines for the intro sequence, then assumes SJIS (so only ever advances pointers by 2), and looks up the glyphs to render.
+    - This explains why ASCII characters can't be easily substituted. As it doesn't have any logic to lookup characters of just 1 byte.
   - When changing the decoding length of one byte, additional issues arise as the function will check for a `NULL` byte.
 
-#### Determining the Table - OVR.BIN
+#### Determining Pointer Tables - OVR.BIN
 
 We believe it could be:
 
@@ -109,7 +105,7 @@ Left value is the size, right value is the offset. In the OVR, shift left the of
 
 ![OVR BIN table](https://github.com/user-attachments/assets/e8e31fa6-09e4-4188-9caf-719532a4d140)
 
-#### Table entry assignments
+#### Table Slot Assignments
 
 Base Adresses for overlays:
 
