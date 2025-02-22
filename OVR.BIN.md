@@ -129,6 +129,7 @@ All entries are base 0.
 | 015 | Name Entry | TBD |
 | 019 | Debug Menu(s) | `801ffffc` |
 | 020 | Intro (Logos + Text Crawl) | `800103b8` |
-| 030 | Credits Sequence | TBD |
+| 030 | ARC Entertainment & Quintet Credits Sequence | TBD |
 | 041 | TECHNIQUE Tutorial | TBD |
 | 044 | Inn Wakeup Sequence (post-tutorial Dungeon) | TBD |
+| 061 | SCEI Credits Sequence | TBD |
