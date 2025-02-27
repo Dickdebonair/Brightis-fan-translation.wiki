@@ -124,6 +124,7 @@ All entries are base 0.
 | ------------- | ------- | ------------- |
 | 000 | (Unknown use) | `8002a670` |
 | 001 - 010 | (Dungeons 1 - 10) | TBD |
+| 012| "Beginner's Dojo" | TBD |
 | 014 | ("MOVIE PLAY" for Opening Video file OP00.STR) | `8002cb0c` |
 | 014 | ("MOVIE PLAY" for Ending Video file ED00.STR) | `8002cbf4` |
 | 015 | Name Entry | TBD |
