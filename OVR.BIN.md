@@ -128,6 +128,7 @@ All entries are base 0.
 | 014 | ("MOVIE PLAY" for Opening Video file OP00.STR) | `8002cb0c` |
 | 014 | ("MOVIE PLAY" for Ending Video file ED00.STR) | `8002cbf4` |
 | 015 | Name Entry | TBD |
+| 018 | Final Dungeon/Hexarkia Castle | TBD |
 | 019 | Debug Menu(s) | `801ffffc` |
 | 020 | Intro (Logos + Text Crawl) | `800103b8` |
 | 030 | ARC Entertainment & Quintet Credits Sequence | TBD |
