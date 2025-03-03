@@ -132,6 +132,8 @@ All entries are base 0.
 | 019 | Debug Menu(s) | `801ffffc` |
 | 020 | Intro (Logos + Text Crawl) | `800103b8` |
 | 030 | ARC Entertainment & Quintet Credits Sequence | TBD |
+| 031 | Signs + Lake Ruins/Inlet Cave Cutscene | TBD |
+| 039 | Final Battle | TBD |
 | 041 | TECHNIQUE Tutorial | TBD |
 | 044 | Inn Wakeup Sequence (post-tutorial Dungeon) | TBD |
 | 061 | SCEI Credits Sequence | TBD |
