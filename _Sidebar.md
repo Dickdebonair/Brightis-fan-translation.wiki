@@ -1,6 +1,7 @@
 ## General Information & Common Notes
 * [Home](https://github.com/Dickdebonair/Brightis-fan-translation/wiki)
 * [Getting Started](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started)
+* [Cheats(?)](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Cheats(%3F))
 ## File Specifics
 * [OVR.BIN - Overlays](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN)
 * [ONMOVR.BIN - Player Data](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/ONMOVR.BIN)
