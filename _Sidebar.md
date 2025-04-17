@@ -1,6 +1,7 @@
 ## General Information & Common Notes
 * [Home](https://github.com/Dickdebonair/Brightis-fan-translation/wiki)
 * [Getting Started](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Getting-Started)
+* [Overlay Types Used in Game]()
 * [Emulatior-based Cheats](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/Emulator%E2%80%90based-Cheats)
 ## File Specifics
 * [OVR.BIN - Overlays](https://github.com/Dickdebonair/Brightis-fan-translation/wiki/OVR.BIN)

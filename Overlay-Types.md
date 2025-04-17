@@ -1,0 +1,37 @@
+{{< /*<!-- markdownlint-disable MD041 -->*/ >}}
+
+## General Overlay Reading
+
+The Playstation 1 has a very generalized recommendation on creating/drawing text and other non-3D visual info onto the screen that most developers, including Quintet, have followed.
+
+These general guidelines & technical documentation can be found here: <https://www.beneaththewaves.net/Software/TDR_Practice_Using_OVERLAYS.html#WalkthroughOVERLAYSOverlays>
+
+A working code example, similar to one used in Brightis, can be found here: <https://github.com/JaberwockySeamonstah/PSXOverlayExample>
+
+## Base (Dialogue) Overlay
+
+90 percent of the text in the game is found in the "Dialogue" or Base Overlay.  
+The `BaseOverlay` is found at `80158138` in the System memory.  
+Some larger conversations will utilize the Progressive Overlay (noted as 'ProgOverlay' in technical docs) found at `80153EB0`.
+
+The Game draws a `RECT` with a blue background, references images for the borders along the sides and corners, and calls a `PrintText` function to convert the raw script into characters that will be printed onscreen.  
+In the middle of the script, there are various "Control Codes" that set flags, line breaks, prompt the user for input, clears the text box, or trigger other events.
+
+![Wado's introduction text](https://private-user-images.githubusercontent.com/50455159/391271950-1deab96c-d06d-49d2-8ec1-cbad1096ace8.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDQ5MDQ2NTAsIm5iZiI6MTc0NDkwNDM1MCwicGF0aCI6Ii81MDQ1NTE1OS8zOTEyNzE5NTAtMWRlYWI5NmMtZDA2ZC00OWQyLThlYzEtY2JhZDEwOTZhY2U4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTA0MTclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwNDE3VDE1MzkxMFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWMyNWVjZjUwNGMzOThmMTM4NDgwNGI0MGE2YzQwMDcxNDRhYzQyMTY5OWI4OGYxZTA4ZmUwNDNiYzZmMmY0YWImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.hb-czMi2XLes-BlQpl9DfB8luHm81UwNwnuTU3CMhnE)
+
+## Menus, Shops, and others
+
+Similar to the Base Overlay, but has much more freeform display methods. Typically these overlays will fill the screen as the focus is on the information provided.
+
+Shops & Technique screens use the Constant Overlay (noted as `CnstOverlay` in technical docs) found at `8015F328`  
+
+![]()
+![]()
+
+Status screens, such as the pause menu, use the `SubOverlay` found at `80156CA4`.
+
+![]()
+
+## Tutorial and On-Screen Overlays
+
+## Area Transitions
