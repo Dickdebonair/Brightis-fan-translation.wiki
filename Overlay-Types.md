@@ -25,12 +25,12 @@ Similar to the Base Overlay, but has much more freeform display methods. Typical
 
 Shops & Technique screens use the Constant Overlay (noted as `CnstOverlay` in technical docs) found at `8015F328`  
 
-![]()
-![]()
+<img src="https://github.com/user-attachments/assets/7e38e050-de22-412a-8a34-58bb83c6eb6d" width=50% height=50%>
+<img src="https://github.com/user-attachments/assets/ac48fc00-753f-4148-af77-3bf743b41305" width=50% height=50%>
 
 Status screens, such as the pause menu, use the `SubOverlay` found at `80156CA4`.
 
-![]()
+<img src="https://github.com/user-attachments/assets/7202fd34-4018-424f-96c5-54414a44709b" width=50% height=50%>
 
 ## Tutorial and On-Screen Overlays
 
