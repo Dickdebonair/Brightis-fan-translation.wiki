@@ -22,12 +22,16 @@ In the middle of the script, there are various "Control Codes" that set flags, l
 
 ## Menus, Shops, and others
 
-Similar to the Base Overlay, but has much more freeform display methods. Typically these overlays will fill the screen as the focus is on the information provided.
+Similar to the Base Overlay, but has much more freeform display methods.  
+Typically these overlays will fill the screen as the focus is on the information provided.  
+The bottom text box will update based on what's selected.
 
 Shops & Technique screens use the Constant Overlay (noted as `CnstOverlay` in technical docs) found at `8015F328`  
 
 <img src="https://github.com/user-attachments/assets/7e38e050-de22-412a-8a34-58bb83c6eb6d" width=50% height=50%>
 <img src="https://github.com/user-attachments/assets/ac48fc00-753f-4148-af77-3bf743b41305" width=50% height=50%>
+
+***
 
 Status screens, such as the pause menu, use the `SubOverlay` found at `80156CA4`.
 
@@ -44,8 +48,10 @@ We have these denoted as "Text Type 1" in the Spreadsheet.
 
 ## Area Transitions
 
-Finally, when entering a dungeon or special area, the game will show the name of that area on a black baground as it loads. 
+Finally, when entering a dungeon or special area, the game will show the name of that area on a black baground as it loads.
+
 It appears to use the Base Overlay, when comparing the offset in the file compared to it's location in memory, but we need to work more on it specifics & details, as it appears to use it's own function to space the characters out for dramatic effect.  
+
 We have these denoted as "Text Type 2" in the Spreadsheet (subject to change).
 
 <img src="https://github.com/user-attachments/assets/aba98cba-75bc-4c7c-9cbb-80ef334b2f56" width=50% height=50%>
