@@ -13,6 +13,7 @@ A working code example, similar to one used in Brightis, can be found here: <htt
 90 percent of the text in the game is found in the "Dialogue" or Base Overlay.  
 The `BaseOverlay` is found at `80158138` in the System memory.  
 Some larger conversations will utilize the Progressive Overlay (noted as 'ProgOverlay' in technical docs) found at `80153EB0`.
+We have these denoted as "Text Type 0" in the Spreadsheet.
 
 The Game draws a `RECT` with a blue background, references images for the borders along the sides and corners, and calls a `PrintText` function to convert the raw script into characters that will be printed onscreen.  
 In the middle of the script, there are various "Control Codes" that set flags, line breaks, prompt the user for input, clears the text box, or trigger other events.
@@ -37,7 +38,14 @@ Status screens, such as the pause menu, use the `SubOverlay` found at `80156CA4`
 When the player is instructed to press certain buttons, such as during the tutorial dungeon or the combat training from Regulus, Text is displayed on screen without the `RECT` that's used in all other Overlays.
 
 The Game will still use the Base Overlay adress to show this, but calls a special method in game to display two lines staggered, on the right half of the screen.
+We have these denoted as "Text Type 1" in the Spreadsheet.
 
 <img src="https://github.com/user-attachments/assets/e3512539-c1a3-4bd3-93fa-09a3f0f9710d" width=50% height=50%>
 
 ## Area Transitions
+
+Finally, when entering a dungeon or special area, the game will show the name of that area on a black baground as it loads. 
+It appears to use the Base Overlay, when comparing the offset in the file compared to it's location in memory, but we need to work more on it specifics & details, as it appears to use it's own function to space the characters out for dramatic effect.  
+We have these denoted as "Text Type 2" in the Spreadsheet (subject to change).
+
+<img src="https://github.com/user-attachments/assets/aba98cba-75bc-4c7c-9cbb-80ef334b2f56" width=50% height=50%>
