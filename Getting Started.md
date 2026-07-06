@@ -48,7 +48,22 @@ Once you've ran the tool on `OVR.BIN` & `ONMOVR.BIN`, verify that you have 61 `O
 
 What (I'm assuming) you've done by now:
 
-- Setup your Hex Editor, Ghidra, the PSX loader
+- Setup your Hex Editor, Ghidra
+
+#### Installing the PSX Loader
+
+1. Grab the PSX loader Extension [here](https://github.com/lab313ru/ghidra_psx_ldr)
+2. File > Install Extensions > Hit the Plus in the top right of the new window
+3. Select the .zip of the 'ghidra_psx_ldr' & check the box in the "Install Extensions" window. Restart Ghidra.
+4. Create/Open the project using one of the full files from the game [ONMOVR/OVR/SCPS_101.05] in the CodeBrowser.
+5. Under 'Tools', "PSX Overlay Manager" will be available.
+
+#### Adding an Overlay
+
+1. Load SCPS_101.05, Overlay each partial OVR/ONMOVR file at the correct starting address (found on the [Google Sheet](https://docs.google.com/spreadsheets/d/16ST1GpUGnfzQkkyA7Y5LqPaeRHxq0L23jmVaQDX_wBU/edit?usp=sharing)) in the header/top row. 
+2. Under 'Tools', select "PSX Overlay Manager"
+3. Paste in the listed starting overlay address into the "Start Address" field. Rename the "Block Name" to the corresponding partial Overlay file. 
+4. Hit "Create from Binary" & select the partial Overlay file the alligns with the name we entered/on the sheet. 
 
 This is where we could use your help!
 So as part of our current patching method, we currently need:
