@@ -18,7 +18,7 @@ We have these denoted as "Text Type 0" in the Spreadsheet.
 The Game draws a `RECT` with a blue background, references images for the borders along the sides and corners, and calls a `PrintText` function to convert the raw script into characters that will be printed onscreen.  
 In the middle of the script, there are various "Control Codes" that set flags, line breaks, prompt the user for input, clears the text box, or trigger other events.
 
-<img src="https://private-user-images.githubusercontent.com/50455159/391271950-1deab96c-d06d-49d2-8ec1-cbad1096ace8.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDQ5MDQ2NTAsIm5iZiI6MTc0NDkwNDM1MCwicGF0aCI6Ii81MDQ1NTE1OS8zOTEyNzE5NTAtMWRlYWI5NmMtZDA2ZC00OWQyLThlYzEtY2JhZDEwOTZhY2U4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTA0MTclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwNDE3VDE1MzkxMFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWMyNWVjZjUwNGMzOThmMTM4NDgwNGI0MGE2YzQwMDcxNDRhYzQyMTY5OWI4OGYxZTA4ZmUwNDNiYzZmMmY0YWImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.hb-czMi2XLes-BlQpl9DfB8luHm81UwNwnuTU3CMhnE" width=50% height=50%>
+<img width="50%" height="50%" alt="Base Overlay" src="https://github.com/user-attachments/assets/f05aa486-93aa-43a2-88ed-a839817f5234" />
 
 ## Menus, Shops, and others
 
