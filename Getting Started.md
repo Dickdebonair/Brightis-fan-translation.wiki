@@ -37,7 +37,6 @@ What (I'm assuming) you've done by now:
 2. Extracted the game's file with [CD Mage](https://www.romhacking.net/utilities/1435/) to a folder.
 
 **Get & Run the BrightisFiler**
-***
 Made by Onepiecefreak, the [BrightisFiler](https://github.com/Dickdebonair/Brightis-fan-translation/tree/78d190b5a6b46cbc71955e9e4775a9cb60408ad4/Created%20Tools%20%26%20Other%20Scripts/BrightistFiler) is the best tool currently to decompress two of the files of the game that we are certain contain a majority of the ingame text: `OVR.BIN` & `ONMOVR.BIN`.
 
 You can find out what all our created tools do [here](https://github.com/Dickdebonair/Brightis-fan-translation/tree/78d190b5a6b46cbc71955e9e4775a9cb60408ad4/Created%20Tools%20%26%20Other%20Scripts).  
@@ -70,7 +69,6 @@ What (I'm assuming) you've done by now:
 1. Gotten a google sheet setup for tracking the pointers/text/etc.
 
 **Get & Run the BrightisRenderer**
-***
 Made by Onepiecefreak, BrightisRenderer is the custom-made tool to live take in a Google Sheet that has the first 3 of the pointers mentioned above, Text that has been dumped, and render it as close as possible as it would be shown in game.
 
 You can find out what all our created tools do [here](https://github.com/Dickdebonair/Brightis-fan-translation/tree/78d190b5a6b46cbc71955e9e4775a9cb60408ad4/Created%20Tools%20%26%20Other%20Scripts).  
@@ -79,7 +77,6 @@ You can learn how to operate the tool on it's README [here](https://github.com/D
 Feel free to use the Google Sheet that we have for the English Patch as a basis for other languages!
 
 **Get & Run TranslationToSource**
-***
 Once we have one (or more) of the parts translated, we can use another tool created by Onepiecefreak to convert the sheet into a script, usable by [ARMips](https://github.com/Kingcom/armips), a tool we mentioned at the start.  
 You can learn how to operate the tool on it's README [here](https://github.com/Dickdebonair/Brightis-fan-translation/tree/78d190b5a6b46cbc71955e9e4775a9cb60408ad4/Created%20Tools%20%26%20Other%20Scripts/TranslationToSource).
 
@@ -92,11 +89,9 @@ What (I'm assuming) you've done by now:
 1. Collected all ARMips patched parts for each file.
 
 **Recompressing the files using BrightisFiler**
-***
 Just as we did for decompressing the game, BrightisFiler has a 'Re-compress' function. Use that as directed on the the tool's [README](https://github.com/Dickdebonair/Brightis-fan-translation/tree/78d190b5a6b46cbc71955e9e4775a9cb60408ad4/Created%20Tools%20%26%20Other%20Scripts/BrightistFiler), and gather the files.
 
 **Reinserting the modified files to the game**
-***
 Once the files have been compressed, we're finally ready to get things back into the game.  
 Best way to do this is using CD Mage.
 
@@ -107,7 +102,6 @@ Make sure the patched files have the same names and in all Uppercase as the game
 3. Use "Save as" to save the modified BIN, and verify the game runs with the new BIN.
 
 Playtesting!
-***
 Do you need an explanation? Get testing that everything WORKS!
 
 ### Building a Resuable Patch - Ideas
