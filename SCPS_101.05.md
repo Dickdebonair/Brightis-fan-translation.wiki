@@ -48,6 +48,9 @@ We've found some functions key in determining how the game works.
 - `FUN_8007ba20` = SetGeomOffset
 - `FUN_8007ba40` = SetGeomScreen
 - `FUN_8009d0c0` = SsSetStereo
+- `FUN_8001bc9c` = GetCharacterData
+- `FUN_8001bad8` = DrawLargeCharacter
+- `FUN_8001d58c` = DrawSmallCharacter
 - `FUN_8001cd14` = PrintText (Brightis Specific)
 - `FUN_8001cd34` = PrintTextBuffer (Brightis Specific)
 - `FUN_8001fb94` = LoadProgOverlay (Brightis Specific)
@@ -55,7 +58,6 @@ We've found some functions key in determining how the game works.
 
 Keep an eye on:
 
-- `FUN_8001bc9c` - Main ASCII Controller(?)
 - `FUN_8001bad8` - SJIS Controller(?)
 - `FUN_8001fb94` - Related to "Ovr Prog" (Prgressive Overlay)
 - `FUN_8001fd8c` - Related to "CnstOvr" (Constant Overlay)
