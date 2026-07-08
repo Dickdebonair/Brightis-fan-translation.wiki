@@ -55,6 +55,8 @@ We've found some functions key in determining how the game works.
 - `FUN_8001cd34` = PrintTextBuffer (Brightis Specific)
 - `FUN_8001fb94` = LoadProgOverlay (Brightis Specific)
 - `FUN_801540b4` = RenderTextBuffer (Brightis Specific)
+- `FUN_80020014` = InitializeOnmOverlayTable (Brightis Specific)
+- `FUN_800200ac` = InitializeOverlayTable (Brightis Specific)
 
 Keep an eye on:
 
